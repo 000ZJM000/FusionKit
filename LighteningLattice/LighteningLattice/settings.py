@@ -7,19 +7,8 @@ from .lib.engine import Config, Region, Scene
 ATTRIBUTE_GROUP = "LighteningLattice"
 ATTRIBUTE_NAME = "recipe_v1"
 SETTINGS = Path(__file__).resolve().parent / ".user" / "settings.json"
-PRESETS = {
-    "General Honeycomb": {},
-    "Laser-Cut Sheet": {"pattern": "hex", "pitch": 10, "web": 1.2, "border": 2.5,
-                  "hole_margin": 2.5, "fillet": 0.4, "min_width": 1.2},
-    "CNC Radiused Pockets": {"pattern": "triangle", "pitch": 20, "web": 2.5, "border": 4,
-                 "hole_margin": 4, "fillet": 1.6, "min_width": 3.2, "min_area": 12},
-    "Reinforced FDM Honeycomb": {"pattern": "hex", "pitch": 12, "web": 1.6, "border": 3.2,
-                  "fillet": 1.0, "min_width": 2.0},
-    "Organic Voronoi": {"pattern": "voronoi", "pitch": 16, "web": 2.0, "border": 3,
-                   "fillet": 1.2, "relaxation": 2},
-    "Large Ribbed Pockets": {"pattern": "pocket", "web": 3.0, "border": 4.0, "rib_width": 4.0,
-                 "fillet": 2.0, "min_width": 4.0, "min_area": 16},
-}
+ERROR_LOG = Path(__file__).resolve().parent / ".user" / "last-error.log"
+_MAX_ATTRIBUTE_BYTES = 1_800_000
 
 
 def config_from_dict(data):
@@ -63,6 +52,14 @@ def save_settings(config):
     temporary.replace(SETTINGS)
 
 
+def write_error_log(text):
+    try:
+        ERROR_LOG.parent.mkdir(parents=True, exist_ok=True)
+        ERROR_LOG.write_text(str(text), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def save_preset(path, config):
     Path(path).write_text(json.dumps({"schema": 1, "config": asdict(config)},
                                     ensure_ascii=False, indent=2), encoding="utf-8")
@@ -79,6 +76,7 @@ def scene_from_dict(data):
     data = dict(data)
     data["face"] = Region(**data["face"])
     data["avoids"] = [Region(**region) for region in data.get("avoids", [])]
+    data.setdefault("dividers", [])
     return Scene(**data)
 
 
@@ -104,4 +102,13 @@ def attach_recipe(sketch, face, config, scene, selections):
         sources[key] = values
     recipe = {"schema": 1, "config": asdict(config), "face_token": face.entityToken,
               "sources": sources, "scene_snapshot": asdict(scene)}
-    sketch.attributes.add(ATTRIBUTE_GROUP, ATTRIBUTE_NAME, json.dumps(recipe, ensure_ascii=False))
+    payload = json.dumps(recipe, ensure_ascii=False)
+    if len(payload.encode("utf-8")) > _MAX_ATTRIBUTE_BYTES:
+        recipe.pop("scene_snapshot", None)
+        payload = json.dumps(recipe, ensure_ascii=False)
+    if len(payload.encode("utf-8")) > _MAX_ATTRIBUTE_BYTES:
+        return
+    try:
+        sketch.attributes.add(ATTRIBUTE_GROUP, ATTRIBUTE_NAME, payload)
+    except RuntimeError:
+        pass

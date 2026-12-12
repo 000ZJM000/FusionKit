@@ -1,11 +1,11 @@
 {
-    "autodeskProduct": "Fusion360",
-    "type": "addin",
-    "author": "Jeremy",
-    "description": {
-        "": "Generate planar lightening cutouts with eight lattice patterns, keepouts, reinforcement, and closed sketch or cut output."
-    },
-    "version": "1.0.2",
-    "runOnStartup": true,
-    "supportedOS": "windows"
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "author": "Jeremy",
+  "description": {
+    "": "Generate planar cutouts with biomimetic branching, fixed patterns, custom beams, keepouts, truss connections, and native sketch arcs."
+  },
+  "version": "1.0.2",
+  "runOnStartup": true,
+  "supportedOS": "windows"
 }

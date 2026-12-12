@@ -2,7 +2,6 @@
 import os
 import traceback
 import adsk.core
-import adsk.fusion
 from . import command
 
 # Fusion UI identifiers only accept ASCII letters, digits and underscores.
@@ -55,26 +54,6 @@ def run(context):
                 raise RuntimeError("Could not create the Lightening Lattice command.")
             control.isPromoted = True
             control.isPromotedByDefault = True
-        # Automatic startup should register the toolbar quietly. An explicit Run
-        # should visibly open the generator instead of requiring another click.
-        if context and context.get("IsApplicationStartup", False):
-            return
-        if adsk.fusion.Sketch.cast(app.activeEditObject):
-            ui.messageBox("You are editing a sketch. Click Finish Sketch, then open "
-                          "Solid → Lightening Lattice → Lightening Lattice and select a planar face.",
-                          "Lightening Lattice")
-            return
-        if not workspace.activate():
-            raise RuntimeError("Could not switch to Design. Open a design document and click Lightening Lattice.")
-        if not solid_tab.activate():
-            raise RuntimeError("Could not open the Solid tab. Click Lightening Lattice in the Design workspace.")
-        if not adsk.fusion.Design.cast(app.activeProduct):
-            ui.messageBox("Lightening Lattice is loaded. Open or create a design document, then choose "
-                          "Solid → Lightening Lattice → Lightening Lattice.", "Lightening Lattice")
-            return
-        if not definition.execute():
-            raise RuntimeError("Could not open the Lightening Lattice dialog. Close other modal dialogs, then choose "
-                               "Solid → Lightening Lattice → Lightening Lattice.")
     except Exception:
         if ui:
             ui.messageBox("Lightening Lattice failed to load:\n" + traceback.format_exc())

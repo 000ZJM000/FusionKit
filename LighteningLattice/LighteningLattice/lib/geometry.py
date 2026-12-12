@@ -57,18 +57,18 @@ def offset(paths, distance, tolerance=0.02, rounded=False):
         return []
     if abs(distance) < 1 / SCALE:
         return [list(p) for p in paths]
-    engine = pc.PyclipperOffset(2.0, max(1, tolerance * SCALE))
+    engine = pc.PyclipperOffset(2.0 if rounded else 3.5, max(1, tolerance * SCALE))
     engine.AddPaths(paths, pc.JT_ROUND if rounded else pc.JT_MITER, pc.ET_CLOSEDPOLYGON)
     return engine.Execute(distance * SCALE)
 
 
-def stroke(points, radius, tolerance=0.02, closed=False):
+def stroke(points, radius, tolerance=0.02, closed=False, cap="round"):
     path = encode(points)
     if radius <= 0 or len(path) < 2:
         return []
+    end_type = pc.ET_CLOSEDLINE if closed else (pc.ET_OPENBUTT if cap == "butt" else pc.ET_OPENROUND)
     engine = pc.PyclipperOffset(2.0, max(1, tolerance * SCALE))
-    engine.AddPath(path, pc.JT_ROUND,
-                   pc.ET_CLOSEDLINE if closed else pc.ET_OPENROUND)
+    engine.AddPath(path, pc.JT_ROUND, end_type)
     return engine.Execute(radius * SCALE)
 
 
