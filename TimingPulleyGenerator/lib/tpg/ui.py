@@ -5,11 +5,10 @@ Command dialog and parameter inputs
 
 The controls are organized by tab:
 
-    Basic Parameters   Profile family, size, tooth count, and custom pitch
-    Groove Geometry    Fillet radius, flank angle, clearance, outside diameter reduction, and groove depth
-    Bore and Keyway    Bore diameter, keyway, and set screw holes
-    Output Options     Sketch name, replacement, construction curves, text, and polyline fallback
-    Results and Preview   Live calculation summary
+    Basic     Profile family, size, tooth count, and custom pitch
+    Groove    Fillet radius, flank angle, clearance, outside diameter reduction, and groove depth
+    Output    Sketch name, replacement, construction curves, text, and polyline fallback
+    Results   Live calculation summary
 
 Calculate derived values live and let the user override reference dimensions.
 """
@@ -123,17 +122,17 @@ class Dialog(object):
     # -- Tabs ------------------------------------------------------------
 
     def _build(self, inputs):
-        tab1 = inputs.addTabCommandInput(_sid('tab'), 'Basic Parameters')
+        tab1 = inputs.addTabCommandInput(_sid('tab'), 'Basic')
         t1 = tab1.children
         self._build_basic(t1)
 
-        tab2 = inputs.addTabCommandInput(_sid('tab'), 'Groove Geometry')
+        tab2 = inputs.addTabCommandInput(_sid('tab'), 'Groove')
         self._build_groove(tab2.children)
 
-        tab3 = inputs.addTabCommandInput(_sid('tab'), 'Output Options')
+        tab3 = inputs.addTabCommandInput(_sid('tab'), 'Output')
         self._build_output(tab3.children)
 
-        tab4 = inputs.addTabCommandInput(_sid('tab'), 'Results and Preview')
+        tab4 = inputs.addTabCommandInput(_sid('tab'), 'Results')
         self._build_result(tab4.children)
 
     # -- Basic Parameters -----------------------------------------------

@@ -511,7 +511,7 @@ def test_dialog():
     check('Dialog built', len(allitems) > 15,
           '{0} controls'.format(len(allitems)))
 
-    # All four tabs exist: Basic Parameters, Groove Geometry, Output Options, and Results and Preview
+    # Verify the Basic, Groove, Output, and Results tabs.
     tabs = [v for v in allitems.values() if isinstance(v, _Tab)]
     check('Four tabs are present', len(tabs) == 4, '{0}'.format(len(tabs)))
 

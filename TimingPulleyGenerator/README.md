@@ -15,7 +15,7 @@ Generate a closed timing pulley sketch in Autodesk Fusion. GT uses a theoretical
 1. In Fusion, open **Utilities → Scripts and Add-Ins** (`Shift+S`). Under **Add-Ins**, add the directory with `TimingPulleyGenerator.manifest`, then run it.
 2. Open **Timing Pulley** in **Solid → Create** or **Sketch → Create**. Choose the profile family, size, and tooth count.
 3. Optionally choose a sketch, face, or construction plane and a center point. The defaults use the active sketch or the XY plane and its origin.
-4. Review **Results and Preview** and generate the profile. Optional construction geometry includes the pitch, root, and outside circles, nominal groove opening width, and groove centerline.
+4. Review the dimensions on the **Results** tab and generate the profile. Optional construction geometry includes the pitch, root, and outside circles, nominal groove opening width, and groove centerline.
 5. Existing sketches of the same name are kept with an incremented name by default. When replacement is selected, FusionKit removes the prior sketch only after the new profile succeeds. In an existing sketch, only the new curves are fixed.
 
 ## GT geometry and sampling
