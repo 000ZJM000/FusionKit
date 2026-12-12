@@ -1,0 +1,11 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "addin",
+    "author": "Jeremy",
+    "version": "0.8.0",
+    "description": {
+        "": "Generate theoretical conjugate 2GT, 3GT, and 5GT pulley grooves and nominal HTD reference profiles."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

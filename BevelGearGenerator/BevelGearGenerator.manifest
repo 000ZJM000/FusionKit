@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Jeremy, with source credit to R. Marchese",
+    "description": {
+        "": "Generate a 90-degree straight bevel gear pair with profile shift, backlash, and root fillets."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

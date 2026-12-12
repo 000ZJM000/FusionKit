@@ -1,0 +1,25 @@
+﻿Parameter,Value,Unit
+Profile Family,HTD,
+Size,5M,
+Pitch,5.000000,mm
+Teeth,20,
+Pitch Diameter,31.830989,mm
+Outside Diameter,30.686989,mm
+Root Diameter,26.366989,mm
+Groove Depth,2.160000,mm
+Groove Opening,3.250000,mm
+Tooth Tip Width,0.442906,mm
+Belt Tooth Tip Radius,1.560000,mm
+Belt Tooth Flank Radius,1.000000,mm
+Groove Root Radius,1.560000,mm
+Groove Flank Radius,0.000000,mm
+Per-Side Clearance,0.000000,mm
+Tooth Tip Clearance,0.100000,mm
+Groove Root Radius Difference,0.100000,mm
+Groove Root Center Offset,0.000000,mm
+Flank Arc Excess,0.000000,mm
+Flank Angle,27.9500,deg
+Tooth Tip Fillet Radius,0.500000,mm
+Outside Diameter Reduction Ratio,0.228800,
+Tooth Tip Radius Ratio,0.312000,
+Check Scope,Nominal dimension comparison. Full meshing remains unverified.,

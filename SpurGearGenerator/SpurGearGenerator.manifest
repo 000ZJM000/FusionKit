@@ -1,0 +1,12 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "script",
+    "author": "Jeremy",
+    "description": {
+        "": "Draw an involute spur gear profile with profile shift, backlash, and optional tip and root fillets."
+    },
+    "version": "",
+    "supportedOS": "windows|mac",
+    "editEnabled": true,
+    "iconFilename": "ScriptIcon.svg"
+}

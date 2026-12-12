@@ -1,0 +1,13 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "addin",
+    "id": "9a71f0b2-3e28-4993-9c88-e24c5b1f0987",
+    "author": "Jeremy",
+    "description": {
+        "": "Generate a parametric worm, worm wheel, or worm gear assembly based on GB/T 10085-2018."
+    },
+    "version": "1.1.0",
+    "runOnStartup": false,
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

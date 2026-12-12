@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Lightening Lattice",
+  "description": {"": "Host acceptance test for the installed LighteningLattice add-in"},
+  "version": "1.0.0",
+  "supportedOS": "windows"
+}
